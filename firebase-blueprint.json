@@ -1,0 +1,126 @@
+{
+  "entities": {
+    "Booking": {
+      "title": "Event Booking Request",
+      "description": "A customer event booking request submitted on the Kalyan Event Business website. Contains PII (phone, venue) so read/list/update/delete access is restricted strictly to verified admins.",
+      "type": "object",
+      "properties": {
+        "customerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60,
+          "description": "Full name of the person booking the event."
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 15,
+          "pattern": "^[0-9+\\s\\-]+$",
+          "description": "Contact phone number of the customer."
+        },
+        "eventType": {
+          "type": "string",
+          "enum": [
+            "Wedding & Reception",
+            "Haldi / Mehendi & Home Decor",
+            "Birthday Party",
+            "Engagement / Roka",
+            "Entry & Lighting Setup",
+            "Other Special Occasion"
+          ],
+          "description": "Selected category of event."
+        },
+        "eventDate": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "Requested event date in YYYY-MM-DD format."
+        },
+        "guestCount": {
+          "type": "integer",
+          "description": "Optional estimated number of guests (10 to 5000, or 0 if unspecified)."
+        },
+        "venue": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160,
+          "description": "Area, banquet, or home venue location for the event."
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500,
+          "description": "Optional decoration preferences or schedule notes."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "confirmed", "completed", "cancelled"],
+          "description": "Current booking status; must be created as pending."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the booking request was submitted."
+        }
+      },
+      "required": [
+        "customerName",
+        "phone",
+        "eventType",
+        "eventDate",
+        "guestCount",
+        "venue",
+        "notes",
+        "status",
+        "createdAt"
+      ]
+    },
+    "Review": {
+      "title": "Customer Review",
+      "description": "A public customer review and star rating submitted for Kalyan Event Business.",
+      "type": "object",
+      "properties": {
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the review author."
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60,
+          "description": "Display name shown publicly with the review."
+        },
+        "rating": {
+          "type": "integer",
+          "description": "Whole-number star rating from 1 to 5."
+        },
+        "comment": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 500,
+          "description": "Review text written by the customer."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the review was created."
+        }
+      },
+      "required": ["authorId", "authorName", "rating", "comment", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Write-only for public visitors (creating pending requests); read/list/update/delete restricted strictly to verified store admin."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Publicly readable customer reviews and star ratings created by verified signed-in visitors."
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Remix BLING — Jewelry Boutique, Kamla Nagar",
+  "description": "Traditional and modern jewelry boutique at Block 17-UB, Jawahar Nagar, Kamla Nagar, Delhi 110007. Quality designs, reasonable pricing, and a calm shopping experience.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
